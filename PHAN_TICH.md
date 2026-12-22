@@ -63,7 +63,7 @@ Tổng: 4 + 3 + 2 = **9**.
 ### Insertion sort: 7 phép so sánh
 
 - Chèn DMX101 vào trước DMX104: 1 so sánh.
-- Chèn DMX107 vào giữa DMX102 và DMX104 sau khi so với DMX104 rồi DMX101: 2 so sánh.
+- Chèn DMX107 vào giữa DMX101 và DMX104 sau khi so với DMX104 rồi DMX101: 2 so sánh.
 - Chèn DMX102: so với DMX104, DMX107 và DMX101: 3 so sánh.
 - Chèn DMX110: 1 so sánh với DMX104.
 
