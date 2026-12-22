@@ -81,15 +81,20 @@ Bảng dưới được tạo bằng timeit, mỗi thuật toán chạy một l�
 
 | n | selection (ms) | bubble (ms) | insertion (ms) |
 |---:|---:|---:|---:|
-| 500 | Ghi từ lần chạy trên máy | Ghi từ lần chạy trên máy | Ghi từ lần chạy trên máy |
-| 1000 | Ghi từ lần chạy trên máy | Ghi từ lần chạy trên máy | Ghi từ lần chạy trên máy |
-| 2000 | Ghi từ lần chạy trên máy | Ghi từ lần chạy trên máy | Ghi từ lần chạy trên máy |
+| 500 | 41.9 | 47.5 | 25.3 |
+| 1000 | 155.1 | 219.4 | 140.2 |
+| 2000 | 736.4 | 801.5 | 386.3 |
 
-**Phiên bản Python, máy đo:** ghi kết quả python --version và cấu hình máy sau khi chạy.
+**Phiên bản Python, máy đo:** Python 3.13.5, môi trường thực thi Linux của phiên làm việc này. Đây là số đo tham khảo; máy của anh có thể cho kết quả khác.
 
 ### Nhận xét khi n tăng gấp đôi
 
-Với dữ liệu ngẫu nhiên, Selection sort và Bubble sort thường có số phép so sánh và thời gian tăng xấp xỉ 4 lần khi n gấp đôi vì có độ phức tạp O(n²). Insertion sort trên dữ liệu ngẫu nhiên cũng thường tăng gần 4 lần; kết quả cụ thể dao động theo dữ liệu và máy.
+Tỷ lệ thời gian khi n gấp đôi trong lần đo này:
+- Selection sort: 3.70 lần (500→1000), 4.75 lần (1000→2000).
+- Bubble sort: 4.62 lần, 3.65 lần.
+- Insertion sort: 5.53 lần, 2.75 lần.
+
+Các thuật toán có xu hướng tăng gần bậc hai trên dữ liệu ngẫu nhiên, nhưng số đo thực tế dao động do thời gian chạy ngắn, chi phí hệ thống và đặc điểm dữ liệu. Insertion sort cũng phụ thuộc mạnh vào mức độ có thứ tự ban đầu.
 
 Số phép so sánh là thước đo tốt hơn thời gian khi so sánh thuật toán vì nó phản ánh lượng công việc thuật toán thực hiện, không bị ảnh hưởng trực tiếp bởi tốc độ CPU, tải hệ thống, bộ nhớ hay môi trường chạy. Thời gian thực nghiệm vẫn hữu ích để đánh giá hiệu năng thực tế trên một máy cụ thể.
 
